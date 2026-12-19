@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Mizalla insurance finder</title>
+<meta name="description" content="Demo website that ranks the insurance you need by age, job, family and budget, and compares sample plans side by side.">
+<meta property="og:title" content="Mizalla insurance finder"><meta property="og:description" content="See which insurance matters first for your life, then compare sample plans."><meta property="og:image" content="family.jpg">
+<link rel="icon" href="favicon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sun:light-dark(#ffc72c,#43194f);--bg:light-dark(#ffffff,#1c0a26);--card:light-dark(#ffffff,#2a1038);--ink:light-dark(#2a1038,#fbeffa);--soft:light-dark(#6a5474,#c9b3d2);--line:light-dark(#dccfe2,#553766);--tint:light-dark(#fff3cd,#34153f);--coral:light-dark(#f0503c,#ff7a66);--bad:light-dark(#b3261e,#ff9d8f);--btn:light-dark(#2a1038,#ffc72c);--btnink:light-dark(#ffffff,#2a1038)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,5vw,68px);padding-inline:max(16px,calc((100vw - 1240px)/2),4vw)}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(27px,3.6vw,40px)}h3{font-size:19px;line-height:1.25}
+p{margin:0;max-width:68ch}small{font-size:13.5px;color:var(--soft)}a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--btn);background:transparent;cursor:pointer;font-weight:500}
+button.go{background:var(--btn);color:var(--btnink)}button:disabled{opacity:.5;cursor:default}
+input[type=number],select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--soft);border-radius:10px;background:var(--bg)}
+input[type=range],input[type=checkbox]{accent-color:var(--coral)}input[type=range]{width:100%;height:32px;margin:0}input[type=checkbox]{width:22px;height:22px;flex:none;margin:0}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--sun);display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;justify-content:space-between;padding:14px max(16px,calc((100vw - 1240px)/2),4vw)}
+.logo{font-weight:700;font-size:22px;text-decoration:none;display:flex;gap:9px;align-items:center}
+nav{display:flex;gap:4px 20px;flex-wrap:wrap}nav a{text-decoration:none;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline}
+.hero{background:var(--sun);padding-top:clamp(12px,2vw,28px);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px clamp(20px,4vw,56px);align-items:end}
+.hero p{margin-top:14px;font-size:17px}.scene{width:100%;height:auto;display:block;border-radius:22px;object-fit:cover}
+form{background:var(--card);border-radius:22px;padding:clamp(18px,2.4vw,30px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+form .w{grid-column:1/-1}form label,.lab{font-weight:500;font-size:14.5px;display:block}form label>input[type=number],form label>select{margin-top:4px;font-weight:400}
+.ck{display:flex!important;gap:10px;align-items:center;min-height:44px;font-weight:400!important;line-height:1.3}
+.row{display:flex;justify-content:space-between;gap:8px}.row output{font-weight:700}
+form button{width:100%}
+.hero>div{align-self:stretch;display:flex;flex-direction:column}.hero .scene{margin-top:22px;flex:1 1 0;min-height:340px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.hero .scene{flex:none;min-height:0}}
+.demo{background:#2a1038;color:#fff;text-align:center;padding:9px 16px;max-width:none;font-size:15px}
+</style>
+<p class="demo">Demo website. The insurers and prices are invented and are not real offers.</p>
+<header><a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 16a13 13 0 0 1 26 0q-3-3-6.500 0-3-3-6.500 0-3-3-6.500 0-3.500-3-6.500 0z" fill="var(--coral)"/><path d="M15 14v10a3 3 0 0 0 6 0" fill="none" stroke="var(--ink)" stroke-width="2.400" stroke-linecap="round"/></svg>Mizalla</a>
+<nav><a href="#needs">Your cover</a><a href="#plans">Compare plans</a><a href="#faq">Questions</a><a href="#how">How it works</a></nav></header>
+<section class="band hero" id="top"><div><h1>Find the insurance that fits your life</h1><p>Tell us about your age, job and family. See which cover matters first, then compare plans from several insurers.</p>
+<img class="scene" id="scene" src="family.jpg" width="1248" height="932" alt="A smiling couple and their two children standing under a large red umbrella on a sunny street"></div>
+<form id="f" aria-label="About you">
+<h3 class="w">About you</h3>
+<label>Country<select id="country"><option value="EG">Egypt (EGP)</option><option value="JO">Jordan (JOD)</option></select></label>
+<label>Age<input id="age" type="number" min="18" max="75" value="34" inputmode="numeric"></label>
+<label>Marital status<select id="marital"><option>Single</option><option selected>Married</option><option>Divorced</option><option>Widowed</option></select></label>
+<label>Children<select id="kids"><option>0</option><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<label class="w">Job<select id="job"></select></label>
+<label>Monthly income<input id="income" type="number" min="0" step="100" value="25000" inputmode="numeric"></label>
+<label>What matters most<select id="pref"><option value="price">Lowest price</option><option value="balance" selected>A balance</option><option value="cover">Widest cover</option></select></label>
+<div class="w"><div class="row"><label for="budget">Insurance budget a month</label><output id="bo" for="budget"></output></div><input id="budget" type="range" min="2" max="30" value="14"></div>
+<label class="ck"><input id="car" type="checkbox" checked>I own a car</label>
+<label class="ck"><input id="home" type="checkbox">I own my home</label>
+<label class="ck"><input id="emp" type="checkbox">My employer gives me medical cover</label>
+<label class="ck"><input id="smoke" type="checkbox">I smoke</label>
+<label class="ck"><input id="loan" type="checkbox">I have a loan or mortgage</label>
+<label class="ck"><input id="tak" type="checkbox">I prefer takaful (Sharia-compliant) plans</label>
+<button class="go w" type="submit">See my results</button>
+</form></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px clamp(24px,5vw,72px);align-items:start}
+#total{font-size:clamp(38px,5.4vw,60px);font-weight:700;line-height:1.05;margin:20px 0 6px}
+.meter{height:16px;border-radius:9px;background:var(--tint);margin:14px 0 8px;overflow:hidden}.meter i{display:block;height:100%;background:var(--coral)}
+#nl{list-style:none;margin:0;padding:0}#nl li{padding:13px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 14px}
+#nl li:first-child{padding-top:0}#nl b{font-weight:700;font-size:17px}#nl .t{height:10px;border-radius:5px;background:var(--tint);grid-column:1/-1;margin:5px 0}#nl .t i{display:block;height:100%;border-radius:5px;background:var(--soft)}#nl .first i{background:var(--coral)}#nl .first .p{font-weight:700}#nl p{grid-column:1/-1;font-size:15px;color:var(--soft)}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band two" id="needs"><div><h2 id="nh"></h2><div id="total"></div><p id="tn"></p><div class="meter"><i id="mi"></i></div><small id="mt"></small></div><ol id="nl"></ol></section>
+
+<style>
+#plans{background:var(--tint)}.top{display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:end;margin-bottom:18px}.top label{font-size:14.5px;font-weight:500}.top select{margin-top:4px}
+#tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}#tabs button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.plan{background:var(--card);border-radius:16px;padding:18px clamp(16px,2vw,26px);margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.5fr) auto auto;gap:10px 26px;align-items:center}
+.plan .price{font-size:25px;font-weight:700;line-height:1.15;white-space:nowrap}.plan .m{font-weight:500}.plan .bar{height:8px;border-radius:4px;background:var(--tint);margin-top:5px}.plan .bar i{display:block;height:100%;border-radius:4px;background:var(--coral)}
+.plan.off{opacity:.75}.sample{margin:0 0 14px;font-weight:500}
+table{border-collapse:collapse;width:100%;min-width:440px}th,td{text-align:start;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}thead th{font-size:17px}tbody th{font-weight:400;color:var(--soft)}
+@media(max-width:800px){.plan{grid-template-columns:minmax(0,1fr) auto}.plan .y{grid-column:1/-1;order:3}.plan .ck{order:4;grid-column:1/-1}}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+<section class="band" id="plans"><div class="top"><h2>Compare plans</h2><label>Sort by<select id="sort"><option value="s">Best match</option><option value="p">Lowest price</option><option value="q">Most cover</option></select></label></div>
+<p class="sample">Demo insurers and sample prices, to show how the site works. These are not real offers.</p>
+<div id="tabs" role="group" aria-label="Type of cover"></div><div id="pl"></div>
+<h3 style="margin:30px 0 8px">Side by side</h3><div class="scroll" id="cmp"></div>
+<p style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button id="copy" type="button">Copy my shortlist</button><span id="cs" role="status"></span></p></section>
+
+<style>
+#how{background:var(--sun)}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin:26px 0 0;padding:0;list-style:none}.steps li{border-top:4px solid var(--ink);padding-top:14px}.steps h3{font-size:22px;margin-bottom:8px}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px clamp(24px,5vw,72px)}details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-weight:500;font-size:17px;padding:10px 0}details p{padding-bottom:12px}
+footer{background:#2a1038;color:#fff;display:grid;gap:12px}footer small{color:#d3bfdc;max-width:90ch}
+@media(max-width:720px){.steps,.faq{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="how"><h2>How it works</h2><ol class="steps"><li><h3>You describe your life</h3><p>Age, job, family, home, car and budget. No name, phone or ID number.</p></li><li><h3>We rank what you need</h3><p>Clear rules put each type of cover in order and tell you the reason.</p></li><li><h3>You compare and choose</h3><p>Every plan is shown with the same facts, so price is never the only thing you see.</p></li></ol></section>
+<section class="band faq" id="faq"><h2>Good questions</h2><div>
+<details open><summary>Is the price I see final?</summary><p>No. On this sample site the plan prices are invented. On a live site, the insurer still confirms the final price after checking your details.</p></details>
+<details><summary>Why does my job change the price?</summary><p>Some jobs carry more risk of injury, so accident, income and life cover can cost more. Self-employed people also have no sick pay to fall back on, so income cover ranks higher.</p></details>
+<details><summary>What is takaful?</summary><p>A Sharia-compliant form of cover. Members pay into a shared fund, and claims are paid from that fund.</p></details>
+<details><summary>What should I check before signing?</summary><p>Waiting periods, the share of each bill you pay yourself, which hospitals are included, what is excluded, and how the price changes as you get older.</p></details>
+<details><summary>What happens to my answers?</summary><p>They are used on this page to work out your results. They stay in your browser and are not sent to us.</p></details></div></section>
+<footer class="band"><strong style="font-size:20px">Mizalla</strong><small>Sample website. It is general information, not insurance, financial or medical advice. The demo insurers are fictional. The family photo is AI-generated.</small></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* Jobs: label, risk 0 low - 2 high, kind */
+const JOBS=[['Office or admin',0,'staff'],['Teacher',0,'staff'],['Software or IT',0,'staff'],['Sales or retail',0,'staff'],['Doctor',0,'pro'],['Nurse or pharmacist',1,'staff'],['Engineer',1,'pro'],['Lawyer or accountant',0,'pro'],['Business owner',0,'self'],['Freelancer',0,'self'],['Driver or courier',2,'self'],['Factory worker',2,'staff'],['Construction or trades',2,'self'],['Homemaker',0,'none'],['Student',0,'none'],['Retired',0,'none']];
+$('job').innerHTML=JOBS.map((j,i)=>`<option value="${i}">${j[0]}</option>`).join('');$('job').value=6;
+/* Demo insurers: replace with real insurer price feeds */
+const INS=[{n:'Demo Nile',plan:'Essential',p:.78,q:.6,co:'20%',wait:90,claim:14,max:65},{n:'Demo Palm',plan:'Family Takaful',p:.95,q:.85,co:'10%',wait:60,claim:10,max:60,tak:1},{n:'Demo Cedar',plan:'Standard',p:1,q:1,co:'10%',wait:60,claim:7,max:65},{n:'Demo Orbit',plan:'Premier',p:1.36,q:1.3,co:'0%',wait:30,claim:5,max:70}];
+const CUR={EG:{c:'EGP',k:1,inc:25000,r:10},JO:{c:'JOD',k:1/28,inc:900,r:1}};
+let tab='',picks=null,S,N,lastC='EG';
+const fmt=v=>CUR[S.country].c+' '+Math.round(v).toLocaleString('en');
+const rnd=(v,s)=>Math.max(s,Math.round(v/s)*s);
+function read(){const n=(i,a,b,d)=>{const v=parseFloat($(i).value);return Number.isFinite(v)?Math.min(b,Math.max(a,v)):d};const j=JOBS[$('job').value];
+ S={country:$('country').value,age:n('age',18,75,34),marital:$('marital').value,kids:+$('kids').value,job:j[0],risk:j[1],kind:j[2],income:n('income',0,1e8,0),pref:$('pref').value,car:$('car').checked,home:$('home').checked,emp:$('emp').checked,smoke:$('smoke').checked,loan:$('loan').checked,tak:$('tak').checked};S.budget=S.income*$('budget').value/100;S.mar=S.marital==='Married'}
+function needs(){const a=[],k=CUR[S.country].k,ch=S.kids===1?'one child':S.kids+' children',fam=S.mar||S.kids>0,yr=S.income*12,rf=[1,1.2,1.6][S.risk],sm=S.smoke?1.4:1;
+ const ppl=1+(S.mar?1:0)+S.kids,ad=430*k*Math.exp(.03*(S.age-30));
+ a.push({id:'med',n:'Medical',s:S.emp?45:92,why:S.emp?'Your employer already covers you. Check whether your family is included and what happens if you leave.':'You have no employer cover, so one hospital stay would come out of your savings.',base:ad*(1+(S.mar?1:0))*(S.smoke?1.1:1)+230*k*S.kids,cov:800000*k,ct:'a year for each person',who:ppl===1?'You':`${ppl} people`});
+ const mult=S.kids?10:S.mar?7:3,sum=yr*mult;
+ if(yr>0)a.push({id:'life',n:'Life',s:S.age>62?30:S.kids?88:S.mar?72:24,why:S.kids?`${ch[0].toUpperCase()+ch.slice(1)} rely on your income. The target is ${mult} years of it.`:S.mar?`Your partner would need time to adjust. The target is ${mult} years of income.`:'Nobody seems to depend on your income today.',base:sum/1000*.8*Math.exp(.075*(S.age-25))/12*sm*(1+(rf-1)/3),cov:sum,ct:'paid to your family',who:'You'});
+ if(S.kind!=='none'&&yr>0)a.push({id:'inc',n:'Income protection',s:S.kind==='self'?82:S.age>60?35:58,why:S.kind==='self'?'You work for yourself, so if you cannot work there is no sick pay.':'It replaces part of your salary if illness stops you working for months.',base:S.income*.02*rf*sm*Math.exp(.02*(S.age-30)),cov:S.income*.6,ct:'a month while you cannot work',who:'You'});
+ a.push({id:'acc',n:'Personal accident',s:[34,52,85][S.risk],why:S.risk===2?'Your job has a higher risk of injury than most.':S.risk===1?'Your job can involve sites, equipment or physical work.':'Your job is low risk, so this can wait.',base:Math.max(yr*3,300000*k)/1000*.9*rf/12,cov:Math.max(yr*3,300000*k),ct:'after a serious accident',who:'You'});
+ if(S.loan)a.push({id:'loan',n:'Loan protection',s:S.age>65?40:fam?80:66,why:fam?'If you die or cannot work, it pays off what you still owe, so the debt does not fall on your family.':'If illness or injury stops your income, it keeps your loan repayments going.',base:Math.max(yr*2,400000*k)/1000*.45*Math.exp(.06*(S.age-30))/12*sm,cov:Math.max(yr*2,400000*k),ct:'sample loan balance',who:'Your loan'});
+ if(S.car)a.push({id:'car',n:'Car',s:76,why:'Basic third-party insurance does not pay to repair or replace your own car.',base:800000*k*.02/12*(S.age<25?1.35:1),cov:800000*k,ct:'sample car value',who:'Your car'});
+ a.push({id:'home',n:'Home',s:S.home?60:26,why:S.home?'You own the building, so fire or water damage is your cost.':'As a non-owner you only need cover for your belongings.',base:(S.home?260:80)*k,cov:(S.home?2500000:300000)*k,ct:S.home?'building and contents':'contents only',who:'Your home'});
+ if(S.kids&&S.age<60&&yr>0)a.push({id:'edu',n:'Education savings',s:54,why:`It builds a fund for ${ch} and can keep going if something happens to you.`,base:S.income*.035*S.kids**.6,cov:S.income*.035*S.kids**.6*180,ct:'paid in over 15 years, before any growth',who:ch[0].toUpperCase()+ch.slice(1)});
+ if(S.kind==='pro')a.push({id:'pro',n:'Professional liability',s:62,why:'A client or patient could claim against your work. Ask your employer or syndicate what it already covers.',base:320*k,cov:1000000*k,ct:'for each claim',who:'Your work'});
+ a.sort((x,y)=>y.s-x.s);const F=a.filter(x=>x.s>=75).reduce((z,x)=>z+x.s,0),O=a.filter(x=>x.s<75).reduce((z,x)=>z+x.s,0)||1;
+ a.forEach(x=>{x.share=x.s>=75?S.budget*.9*x.s/F:S.budget*(F?.1:1)*x.s/O;x.plans=INS.map((i,ix)=>{const price=rnd(x.base*i.p,CUR[S.country].k===1?5:1),w0={price:.75,balance:.5,cover:.22}[S.pref],w=S.pref!=='cover'&&x.share<x.base*.7?Math.max(w0,.75):w0,ok=S.age<=i.max;
+  return{...i,ix,price,cov:x.cov*i.q,ok,sc:ok?Math.min(98,Math.round(100*(w*(.7*Math.min(1,x.share/price)+.3*INS[0].p/i.p)+(1-w)*Math.min(1,i.q/1.2))+(S.tak?(i.tak?14:-6):0))):0}});x.best=[...x.plans].sort((p,q)=>q.sc-p.sc)[0]});return a}
+const lev=s=>s>=75?'Get first':s>=50?'Worth adding':'Can wait';
+function plans(){const n=N.find(x=>x.id===tab),o=$('sort').value,l=[...n.plans].sort((a,b)=>b.ok-a.ok||(o==='p'?a.price-b.price:o==='q'?b.cov-a.cov:b.sc-a.sc));
+ if(!picks)picks=[...n.plans].filter(p=>p.ok).sort((a,b)=>b.sc-a.sc).slice(0,2).map(p=>p.ix);
+ $('tabs').innerHTML=N.map(x=>`<button type="button" data-t="${x.id}" aria-pressed="${x.id===tab}">${x.n}</button>`).join('');
+ $('pl').innerHTML=l.map(p=>{const d=p.price-n.share,y=!p.ok?`New customers are accepted up to age ${p.max}.`:(d<=0?'Fits the part of your budget set aside for this cover.':`${fmt(d)} a month above this cover’s share of your budget.`)+(p.tak&&S.tak?' Takaful, as you asked.':'');
+ return`<article class="plan ${p.ok?'':'off'}"><div><h3>${p.n}</h3><span>${p.plan}</span><div style="margin-top:6px">${fmt(p.cov)} <small>${n.ct}</small></div></div><div class="y"><span class="m">${p.ok?p.sc+'% match':'Not available at your age'}</span>${p.ok?`<div class="bar"><i style="width:${p.sc}%"></i></div>`:''}<small>${y}</small></div><div><div class="price">${fmt(p.price)}</div><small>a month</small></div><label class="ck"><input type="checkbox" id="cmp-${p.ix}" data-p="${p.ix}" ${picks.includes(p.ix)?'checked':''} ${p.ok?'':'disabled'}>Compare</label></article>`}).join('');
+ const c=n.plans.filter(p=>picks.includes(p.ix)&&p.ok),R=[['Price a month',p=>`<b>${fmt(p.price)}</b>`],['Price a year',p=>fmt(p.price*12)],['Cover',p=>`${fmt(p.cov)}<br><small>${n.ct}</small>`],['Who or what is covered',()=>n.who]];
+ if(n.id==='med')R.push(['You pay of each bill',p=>p.co]);if(['med','life','inc'].includes(n.id))R.push(['Waiting period',p=>p.wait+' days']);R.push(['Claims paid within',p=>p.claim+' days'],['Takaful',p=>p.tak?'Yes':'No'],['Oldest age to join',p=>p.max]);
+ $('cmp').innerHTML=c.length?`<table><thead><tr><th>${n.n}</th>${c.map(p=>`<th>${p.n}</th>`).join('')}</tr></thead><tbody>${R.map(r=>`<tr><th scope="row">${r[0]}</th>${c.map(p=>`<td>${r[1](p)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<p>Tick Compare on two or three plans to see them here.</p>';}
+function draw(){read();N=needs();if(!N.some(x=>x.id===tab)){tab=N[0].id;picks=null}
+ $('bo').textContent=fmt(S.budget);
+ const F=N.filter(x=>x.s>=75).filter(x=>x.best.ok),U=F.length?F:N.filter(x=>x.best.ok).slice(0,1),sum=U.reduce((z,x)=>z+x.best.price,0),nm=U.map((x,i)=>i?x.n.toLowerCase():x.n),l=new Intl.ListFormat('en').format(nm);
+ if(!U.length){$('nh').textContent='No demo plan accepts new customers at your age';$('total').textContent='';$('tn').textContent='';$('mi').style.width=0;$('mt').textContent=''}else{
+ $('nh').textContent=`${l} cover should come first`;$('total').textContent=fmt(sum);$('tn').textContent='a month for the best-matched demo plan in each';$('mi').style.width=Math.min(100,S.budget?sum/S.budget*100:100)+'%';const d=S.budget-sum;$('mt').textContent=!S.budget?'Add your monthly income to check this against a budget.':d>=0?`Inside your ${fmt(S.budget)} budget, with ${fmt(d)} left over.`:`${fmt(-d)} over your ${fmt(S.budget)} budget. Start from the top of the list, or choose Lowest price.`}
+ $('nl').innerHTML=N.map(x=>`<li class="${x.s>=75?'first':''}"><b>${x.n}</b><span class="p">${lev(x.s)}</span><div class="t"><i style="width:${x.s}%"></i></div><p>${x.why}</p></li>`).join('');plans()}
+$('f').addEventListener('input',e=>{if(e.target.id==='country')return;picks=null;draw()});
+$('country').addEventListener('change',()=>{const c=$('country').value;if(c!==lastC){const v=parseFloat($('income').value)||0;$('income').value=v===CUR[lastC].inc?CUR[c].inc:Math.round(v/CUR[lastC].k*CUR[c].k);lastC=c}picks=null;draw()});
+$('f').addEventListener('submit',e=>{e.preventDefault();$('needs').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('sort').addEventListener('change',plans);
+$('tabs').addEventListener('click',e=>{const t=e.target.dataset.t;if(t){tab=t;picks=null;plans();document.querySelector(`[data-t=${t}]`).focus()}});
+$('pl').addEventListener('change',e=>{const p=+e.target.dataset.p;if(e.target.checked){picks.push(p);if(picks.length>3)picks.shift()}else picks=picks.filter(x=>x!==p);plans();$('cmp-'+p)?.focus()});
+$('copy').addEventListener('click',async()=>{const n=N.find(x=>x.id===tab),t=`${n.n} shortlist (sample prices)\n`+n.plans.filter(p=>picks.includes(p.ix)&&p.ok).map(p=>`${p.n} ${p.plan}: ${fmt(p.price)} a month, cover ${fmt(p.cov)} ${n.ct}`).join('\n');try{await navigator.clipboard.writeText(t);$('cs').textContent='Copied'}catch{$('cs').textContent='Copying is blocked here. Select the table and copy it.'}});
+draw();
+}
+</script>
+
+</body></html>
